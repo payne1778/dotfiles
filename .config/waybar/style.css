@@ -11,15 +11,18 @@ window#waybar {
     border-radius: 1.5rem;
 }
 
-#workspaces {
+/* #workspaces {
     padding: 0.2rem;
-}
+} */
 
 #workspaces button {
-    margin: 0.25rem;
+    margin: 0.3rem;
+    padding-left: 7px;
+    padding-right: 13px;
     background-color: transparent;
     border-radius: 1.5rem;
     transition: all 0.3s ease;
+    color: #92c38f;
 }
 
 #workspaces button.active {
@@ -67,9 +70,6 @@ window#waybar {
 #battery.critical,
 #battery.urgent {
     color: #ff0000;
-}
-#battery.charging {
-    color: #a6e3a1;
 }
 
 tooltip {

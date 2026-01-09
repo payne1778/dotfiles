@@ -9,7 +9,7 @@
 // memory icon color:   #f38ba8
 // battery icon color:  #92C38F
 {
-    "margin-top": 6,
+    "margin-top": 10,
     "margin-left": 10,
     "margin-right": 10,
 
@@ -18,20 +18,35 @@
     "modules-right": ["network", "pulseaudio", "cpu", "memory", "battery"],
 
     // https://github.com/Alexays/Waybar/wiki/Module:-Hyprland#workspaces
+    // "hyprland/workspaces": {
+    //     "format": "{windows}",
+    //     "format-window-separator": "",
+    //     "workspace-taskbar": {
+    //         "enable": true,
+    //         "update-active-window": true,
+    //         "format": "{icon}",
+    //         "icon-size": 18
+    //     }
+    // },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Hyprland#workspaces
     "hyprland/workspaces": {
         "format": "{windows}",
-        "format-window-separator": "",
-        "workspace-taskbar": {
-            "enable": true,
-            "update-active-window": true,
-            "format": "{icon}",
-            "icon-size": 18
+        "format-window-separator": " ",
+        "window-rewrite-default": "",
+        "window-rewrite": {
+            "title<.*youtube.*>": "",
+            "class<zen>": "",
+            "class<zen> title<.*github.*>": "",
+            "ghostty": "",
+            "code": "󰨞",
+            "vesktop": ""
         }
     },
 
     // https://github.com/Alexays/Waybar/wiki/Module:-Clock
     "clock": {
-        "format": "<span color='#cdd6f4'>{:%H : %M}</span>",
+        "format": "<span color='#cdd6f4'>{:%H:%M}</span>",
         "format-alt": "<span color='#cdd6f4'>  {:%A, %B %d, %Y}</span>",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
@@ -76,8 +91,8 @@
             "critical": 10
         },
         "format": "<span color='#92C38F'>{icon}</span> <span color='#cdd6f4'>{capacity}%</span>",
-        "format-charging": " {capacity}%",
-        "format-plugged": "<span color='#92C38F'></span> <span color='#cdd6f4'>{capacity}%</span>",
+        "format-charging": "<span color='#92C38F'> {capacity}%</span>",
+        "format-plugged": "<span color='#92C38F'> {capacity}%</span>",
         "format-icons": ["", "", "", "", ""],
         "tooltip-format": "Health: {health}%\nStatus: {timeTo}",
         "max-length": 25,
