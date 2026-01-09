@@ -1,0 +1,116 @@
+// Inspiration from:
+// - https://github.com/ImSb91/hyprland-dotfiles/blob/main/waybar/config
+// - https://github.com/CtrlLuzzio/Hyprland-Rice/blob/main/Dotfiles/waybar/config.jsonc
+
+// white text color:    #cdd6f4
+// network icon color:  #81A2BE
+// volume icon color:   #f0c674
+// cpu icon color:      #89b4fa
+// memory icon color:   #f38ba8
+// battery icon color:  #92C38F
+{
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["network", "pulseaudio", "cpu", "memory", "battery"],
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Hyprland#workspaces
+    "hyprland/workspaces": {
+        "format": "{windows}",
+        "format-window-separator": "",
+        "workspace-taskbar": {
+            "enable": true,
+            "update-active-window": true,
+            "format": "{icon}",
+            "icon-size": 18
+        }
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Clock
+    "clock": {
+        "format": "<span color='#cdd6f4'>{:%H : %M}</span>",
+        "format-alt": "<span color='#cdd6f4'>  {:%A, %B %d, %Y}</span>",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "year",
+            "mode-mon-col": 4,
+            "weeks-pos": "left",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#ffead3'><b>{}</b></span>",
+                "days": "<span color='#ecc6d9'><b>{}</b></span>",
+                "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+                "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+                "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-CPU
+    "cpu": {
+        "format": "<span color='#89b4fa'>󰍛</span> <span color='#cdd6f4'>{usage}%</span>",
+        "interval": 1,
+        "on-click": "btop"
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Memory
+    "memory": {
+        "format": "<span color='#f38ba8'> </span> <span color='#cdd6f4'>{}%</span>",
+        "tooltip-format": "Used: {used:0.1f}G/{total:0.1f}G\nSwap: {swapUsed:0.1f}G/{swapTotal:0.1f}G",
+        "interval": 5,
+        "on-click": "btop"
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Battery
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 10
+        },
+        "format": "<span color='#92C38F'>{icon}</span> <span color='#cdd6f4'>{capacity}%</span>",
+        "format-charging": " {capacity}%",
+        "format-plugged": "<span color='#92C38F'></span> <span color='#cdd6f4'>{capacity}%</span>",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "Health: {health}%\nStatus: {timeTo}",
+        "max-length": 25,
+        "interval": 2
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Network
+    "network": {
+        "format": "<span color='#81A2BE'> </span><span color='#cdd6f4'>{bandwidthDownBytes}  </span><span color='#81A2BE'> </span><span color='#cdd6f4'>{bandwidthUpBytes}</span>",
+        "format-disconnected": "<span color='#81A2BE'>  </span><span color='#cdd6f4'>Not connected</span>",
+        "tooltip-format": "  {ifname} via {gwaddr}",
+        "tooltip-format-wifi": "  {essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "  {ifname} ({ipaddr}/{cidr})",
+        "tooltip-format-disconnected": "Disconnected",
+        "max-length": 50,
+        "interval": 1,
+        "on-click": "nm-connection-editor"
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-PulseAudio
+    "pulseaudio": {
+        "format": "<span color='#f0c674'>{icon} </span><span color='#cdd6f4'>{volume}%</span>",
+        // "format-bluetooth": "{volume}% {icon} {format_source}",
+        // "format-bluetooth-muted": " {icon} {format_source}",
+        "format-muted": "<span color='#f0c674'> </span><span color='#cdd6f4'>0%</span>",
+        "format-icons": {
+            "headphone": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "scroll-step": 1,
+        "on-click": "pavucontrol"
+    }
+}
